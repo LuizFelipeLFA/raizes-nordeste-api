@@ -1,7 +1,9 @@
 package com.lipao.trabalhobackend.config;
 
 import com.lipao.trabalhobackend.domain.Produto;
+import com.lipao.trabalhobackend.domain.Usuario;
 import com.lipao.trabalhobackend.repository.ProdutoRepository;
+import com.lipao.trabalhobackend.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
@@ -14,8 +16,20 @@ public class TestConfig implements CommandLineRunner {
     @Autowired
     private ProdutoRepository produtoRepository;
 
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
     @Override
     public void run(String... args) throws Exception {
+        if (usuarioRepository.count() == 0) {
+            Usuario u1 = new Usuario();
+            u1.setNome("Cliente Teste");
+            u1.setEmail("cliente@teste.com");
+            u1.setSenha("123456");
+            u1.setPerfil("CLIENTE");
+            usuarioRepository.save(u1);
+        }
+
         if (produtoRepository.count() == 0) {
 
             Produto p1 = new Produto();
