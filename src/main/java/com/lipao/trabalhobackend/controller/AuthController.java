@@ -7,6 +7,7 @@ import com.lipao.trabalhobackend.dto.LoginResponseDTO;
 import com.lipao.trabalhobackend.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,12 +20,14 @@ public class AuthController {
     @Autowired
     private TokenService tokenService;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginRequestDTO body) {
         Usuario usuario = usuarioRepository.findByEmail(body.getEmail());
 
-        // Compara o email e a senha enviados com os que estão na base de dados
-        if (usuario != null && usuario.getSenha().equals(body.getSenha())) {
+        if (usuario != null && passwordEncoder.matches(body.getSenha(), usuario.getSenha())) {
             String token = tokenService.gerarToken(usuario);
             return ResponseEntity.ok(new LoginResponseDTO(token));
         }

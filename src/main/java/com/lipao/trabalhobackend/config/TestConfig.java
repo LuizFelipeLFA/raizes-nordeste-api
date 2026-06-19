@@ -7,6 +7,7 @@ import com.lipao.trabalhobackend.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Arrays;
 
@@ -19,13 +20,16 @@ public class TestConfig implements CommandLineRunner {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @Override
     public void run(String... args) throws Exception {
         if (usuarioRepository.count() == 0) {
             Usuario u1 = new Usuario();
             u1.setNome("Cliente Teste");
             u1.setEmail("cliente@teste.com");
-            u1.setSenha("123456");
+            u1.setSenha(passwordEncoder.encode("123456"));
             u1.setPerfil("CLIENTE");
             usuarioRepository.save(u1);
         }
