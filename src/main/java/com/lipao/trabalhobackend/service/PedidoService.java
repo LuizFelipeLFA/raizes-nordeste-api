@@ -62,7 +62,7 @@ public class PedidoService {
 
         pedido.setValorTotal(valorTotal);
 
-        // 4. Grava o pedido inicialmente na base de dados
+        // Grava o pedido inicialmente na base de dados
         Pedido pedidoSalvo = pedidoRepository.save(pedido);
 
         // 5. Chamada Simulada de Pagamento (Mock Transacional)
