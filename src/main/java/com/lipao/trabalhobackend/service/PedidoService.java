@@ -23,11 +23,11 @@ public class PedidoService {
     @Transactional
     public Pedido criarPedido(PedidoRequestDTO dto) {
 
-        //Busca o utilizador
+        // 1. Busca o utilizador
         Usuario usuario = usuarioRepository.findById(dto.getUsuarioId())
                 .orElseThrow(() -> new RuntimeException("Utilizador não encontrado"));
 
-        //Inicia o Pedido
+        // 2. Inicia o Pedido
         Pedido pedido = new Pedido();
         pedido.setUsuario(usuario);
         pedido.setCanalPedido(dto.getCanalPedido());
@@ -35,7 +35,7 @@ public class PedidoService {
 
         double valorTotal = 0.0;
 
-        //Processa os itens e valida as regras de negócio
+        // 3. Processa os itens e valida as regras de negócio
         for (ItemPedidoRequestDTO itemDto : dto.getItens()) {
             Produto produto = produtoRepository.findById(itemDto.getProdutoId())
                     .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
@@ -62,10 +62,10 @@ public class PedidoService {
 
         pedido.setValorTotal(valorTotal);
 
-        //Grava o pedido inicialmente na base de dados
+        // 4. Grava o pedido inicialmente na base de dados
         Pedido pedidoSalvo = pedidoRepository.save(pedido);
 
-        //Chamada Simulada de Pagamento (Mock Transacional)
+        // 5. Chamada Simulada de Pagamento (Mock Transacional)
         try {
             String transacaoId = pagamentoService.processarPagamento(valorTotal);
 
