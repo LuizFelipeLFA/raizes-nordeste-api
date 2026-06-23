@@ -37,3 +37,5 @@ Para testar a API:
 2. Va em File > Import e selecione o arquivo JSON.
 3. Execute a requisicao de Login para obter o Token JWT.
 4. Utilize o Token nas demais requisicoes que exigem autenticacao.
+
+*Fiz uma cópia do `.json` em caso de erro de importação da principal.
