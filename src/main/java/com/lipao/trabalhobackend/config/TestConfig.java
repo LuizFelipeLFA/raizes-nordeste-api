@@ -25,17 +25,24 @@ public class TestConfig implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+
         if (usuarioRepository.count() == 0) {
             Usuario u1 = new Usuario();
             u1.setNome("Cliente Teste");
             u1.setEmail("cliente@teste.com");
             u1.setSenha(passwordEncoder.encode("123456"));
             u1.setPerfil("CLIENTE");
-            usuarioRepository.save(u1);
+
+            Usuario u2 = new Usuario();
+            u2.setNome("Gerente Operacional");
+            u2.setEmail("gerente@raizes.com");
+            u2.setSenha(passwordEncoder.encode("admin123"));
+            u2.setPerfil("GERENTE");
+
+            usuarioRepository.saveAll(Arrays.asList(u1, u2));
         }
 
         if (produtoRepository.count() == 0) {
-
             Produto p1 = new Produto();
             p1.setNome("Cuscuz com Carne de Sol e Queijo");
             p1.setPrecoBase(18.50);
@@ -47,18 +54,18 @@ public class TestConfig implements CommandLineRunner {
             p2.setQuantidadeEstoque(30);
 
             Produto p3 = new Produto();
-            p3.setNome("Baião de Dois (Porção Individual)");
+            p3.setNome("Baiao de Dois (Porcao Individual)");
             p3.setPrecoBase(25.90);
             p3.setQuantidadeEstoque(20);
 
             Produto p4 = new Produto();
-            p4.setNome("Suco de Cajá");
+            p4.setNome("Suco de Caju");
             p4.setPrecoBase(8.00);
             p4.setQuantidadeEstoque(100);
 
             produtoRepository.saveAll(Arrays.asList(p1, p2, p3, p4));
 
-            System.out.println("Seed de Produtos executado com sucesso!");
+            System.out.println("Seed de testes e usuarios executado com sucesso!");
         }
     }
 }
