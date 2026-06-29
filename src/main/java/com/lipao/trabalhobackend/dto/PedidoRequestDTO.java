@@ -2,6 +2,7 @@ package com.lipao.trabalhobackend.dto;
 
 import com.lipao.trabalhobackend.domain.CanalPedido;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -19,5 +20,6 @@ public class PedidoRequestDTO {
 
     @Schema(description = "Lista de itens do pedido")
     @NotEmpty(message = "O pedido deve possuir ao menos um item.")
+    @Valid
     private List<ItemPedidoRequestDTO> itens;
 }
