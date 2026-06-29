@@ -42,7 +42,7 @@ public class PedidoService {
 
             // Validação de Stock
             if (produto.getQuantidadeEstoque() < itemDto.getQuantidade()) {
-                throw new RuntimeException("Stock insuficiente para o produto: " + produto.getNome());
+                throw new RuntimeException("Estoque insuficiente para o produto: " + produto.getNome());
             }
 
             // Deduz o stock da base de dados
