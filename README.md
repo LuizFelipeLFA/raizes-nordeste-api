@@ -23,15 +23,15 @@ API REST desenvolvida em **Java + Spring Boot** para gerenciamento de pedidos de
 
 # 📋 Funcionalidades
 
-- ✅ Autenticação de usuários com JWT
-- ✅ Criação de pedidos multicanais
-- ✅ Controle de estoque
+- ✅ Autenticação de usuários com JWT e senhas criptografadas (BCrypt)
+- ✅ Criação de pedidos multicanais (APP, TOTEM, BALCAO, PICKUP, WEB)
+- ✅ Controle e validação transacional de estoque
 - ✅ Cálculo automático do valor do pedido
 - ✅ Integração simulada com gateway de pagamento (Mock)
-- ✅ Tratamento global de exceções
+- ✅ Tratamento global de exceções padronizado
 - ✅ Validação de dados (Bean Validation)
-- ✅ Documentação da API com Swagger
-- ✅ Coleção de testes no Postman
+- ✅ Documentação da API com Swagger UI
+- ✅ Coleção de testes validada no Postman
 
 ---
 
@@ -50,7 +50,7 @@ Antes de executar o projeto, é necessário possuir instalado:
 ### 1. Clone o repositório
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/LuizFelipeLFA/raizes-nordeste-api.git
 ```
 
 ### 2. Crie o banco
@@ -59,6 +59,10 @@ Crie um banco PostgreSQL chamado:
 
 ```
 raizes_nordeste_db
+```
+comando para criar:
+```
+CREATE DATABASE raizes_nordeste_db;
 ```
 
 ### 3. Configure o banco
