@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class PedidoService {
 
@@ -19,6 +21,18 @@ public class PedidoService {
     private UsuarioRepository usuarioRepository;
     @Autowired
     private PagamentoServiceMock pagamentoService;
+
+    public PedidoService(PedidoRepository pedidoRepository) {
+        this.pedidoRepository = pedidoRepository;
+    }
+
+    public List<Pedido> listarPedidos(CanalPedido canalPedido) {
+        if (canalPedido != null) {
+            return pedidoRepository.findByCanalPedido(canalPedido);
+        }
+        return pedidoRepository.findAll();
+    }
+
 
     @Transactional
     public Pedido criarPedido(PedidoRequestDTO dto) {

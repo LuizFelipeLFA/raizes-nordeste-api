@@ -1,11 +1,11 @@
 {
   "info": {
-    "_postman_id": "213d5e5f-dc96-44e3-a4d6-c80661035319",
+    "_postman_id": "0e2d9503-cc62-41e0-ad4a-8fd1c053a3e0",
     "name": "API Raizes do Nordeste - Testes",
     "description": "**Raízes Nordeste API**\n\nCollection desenvolvida para validar os endpoints da API REST do sistema Raízes Nordeste. Contém testes de autenticação JWT, criação de pedidos multicanais e cenários de exceção, conforme descrito no relatório técnico do projeto.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "49338866",
-    "_collection_link": "https://go.postman.co/collection/49338866-213d5e5f-dc96-44e3-a4d6-c80661035319?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/49338866-0e2d9503-cc62-41e0-ad4a-8fd1c053a3e0?source=collection_link"
   },
   "item": [
     {
@@ -507,6 +507,111 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Erro - Canal Inválido (T14)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pedidos?canalPedido=Ifood",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos"
+              ],
+              "query": [
+                {
+                  "key": "canalPedido",
+                  "value": "Ifood"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "item": [
+        {
+          "name": "Listar Pedidos (T12)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pedidos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Pedidos por Canal (T13)",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"usuarioId\": 1,\r\n  \"canalPedido\": \"APP\",\r\n  \"itens\": [\r\n    {\r\n      \"produtoId\": 1,\r\n      \"quantidade\": 100\r\n    }\r\n  ]\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pedidos?canalPedido=APP",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos"
+              ],
+              "query": [
+                {
+                  "key": "canalPedido",
+                  "value": "APP"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
@@ -542,8 +647,7 @@
     },
     {
       "key": "token",
-      "value": "",
-      "type": "default"
+      "value": ""
     }
   ]
 }
