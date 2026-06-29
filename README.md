@@ -119,10 +119,11 @@ Na raiz do projeto encontram-se as coleções do Postman.
    ```
    http://localhost:8080
    ```
-   
-2. Execute o endpoint **Login**.
-3. O token JWT será salvo automaticamente na Collection.
-4. Execute os demais endpoints normalmente.
+2. Crie outra variável de coleção chamada `token` vazia:
+
+3. Execute o endpoint **Login**.
+4. O token JWT será salvo automaticamente na Collection.
+5. Execute os demais endpoints normalmente.
 
 ---
 
