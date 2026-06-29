@@ -118,8 +118,6 @@ Na raiz do projeto encontram-se as coleções do Postman.
 2. O token JWT será salvo automaticamente na Collection.
 3. Execute os demais endpoints normalmente.
 
-> Também foi disponibilizada uma cópia da coleção como alternativa caso ocorra algum problema de importação.
-
 ---
 
 # 🔐 Autenticação
